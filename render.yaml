@@ -1,0 +1,34 @@
+# Render Blueprint: one free web service plus one free Postgres database.
+# In the Render dashboard choose New > Blueprint and point it at this repository.
+#
+# Free-tier limits to know about:
+#   - The web service sleeps after 15 minutes without traffic. The next visit
+#     takes about a minute to wake it.
+#   - A free Render Postgres database expires 30 days after it is created.
+#     See "Deploying to Render" in the README for what to do about that.
+
+databases:
+  - name: fest-conxtn-db
+    plan: free
+
+services:
+  - type: web
+    name: fest-conxtn
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    # migrations and seeds only apply what hasn't been applied yet, so this is safe on every start
+    startCommand: npm run db:setup && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fest-conxtn-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 604800

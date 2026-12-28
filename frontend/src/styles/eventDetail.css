@@ -1,0 +1,145 @@
+.event-profile {
+    width: 100%;
+    min-width: 650px;
+}
+
+.event-details {
+    width: 80%;
+    margin: auto;
+}
+
+.event-profile-img {
+    width: 100%;
+    height: 69vh;
+    margin: auto;
+    object-fit: cover;
+}
+
+.event-detail-upper {
+    height: fit-content;
+    position: relative;
+}
+
+.event-detail-body {
+    width: 100%;
+    min-width: 520px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid #000000;
+}
+
+.event-detail-top {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #000000;
+    margin-bottom: 15px;
+}
+
+.event-detail-information {
+    border-top: 1px solid #000000;
+
+}
+
+.event-detail-location {
+    display: flex;
+    flex-direction: row;
+    position: relative;
+}
+
+.event-detail-location-left {
+    width: 50%;
+    padding-right: 15px;
+}
+
+.event-detail-location-right {
+    width: 50%;
+}
+
+.event-posts-container {
+    width: 80%;
+    min-width: 520px;
+    margin: auto;
+}
+
+.rsvp-bar-outer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 10vh;
+    margin-bottom: 15px;
+}
+
+.rsvp-bar {
+    height: 100%;
+    border: none;
+    background-color: #ffffff;
+    padding: 2vh 3vh;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 600;
+    border-right: 2px solid ;
+}
+
+.rsvp-bar.active {
+    background-color: #000000;
+    color: #ffffff
+}
+
+.rsvp-bar-first {
+    display: flex;
+    align-items: center;
+    padding-right: 30px;
+    height: 100%;
+    font-size: large;
+    font-weight: 500;
+    border-right: 2px solid ;
+}
+
+.event-detail-genre {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    margin: 15px;
+    padding: 5px 20px;
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.event-posts-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: fit-content;
+}
+
+.create-button.post {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 5px 15px;
+
+}
+
+.event-detail-name {
+    font-size: 30pt;
+    font-weight: 400;
+}
+
+.event-posts-header {
+    font-size: 24pt;
+    font-weight: 400;
+}
+
+.event-post-upper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.leaflet-container {
+    width: 100%;
+    height: 40vh;
+    z-index: 1;
+  }

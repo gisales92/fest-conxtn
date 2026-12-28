@@ -1,0 +1,71 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  playwright:
+    name: API and end-to-end tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: fest_app
+          POSTGRES_PASSWORD: fest_password
+          POSTGRES_DB: fest_conxtn_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U fest_app -d fest_conxtn_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      NODE_ENV: development
+      DB_USERNAME: fest_app
+      DB_PASSWORD: fest_password
+      DB_DATABASE: fest_conxtn_test
+      DB_HOST: localhost
+      DB_PORT: 5432
+      # used only inside this throwaway CI database
+      JWT_SECRET: ci-only-secret
+      JWT_EXPIRES_IN: 604800
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - name: Install API dependencies
+        run: npm install
+
+      - name: Install frontend dependencies
+        run: npm install --prefix frontend
+
+      - name: Install the Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Create and seed the database
+        run: npm run db:setup
+
+      - name: Run the tests
+        run: npx playwright test
+
+      - name: Upload the HTML report and traces
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
