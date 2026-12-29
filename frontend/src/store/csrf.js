@@ -25,3 +25,9 @@ export async function csrfFetch(url, options = {}) {
     // next promise chain
   return res;
 }
+
+// In development the React dev server serves the page, so nothing has set the
+// XSRF-TOKEN cookie yet. Ask the API for one before making any requests.
+export function restoreCSRF() {
+  return csrfFetch('/api/csrf/restore');
+}
