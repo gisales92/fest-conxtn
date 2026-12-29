@@ -1,34 +1,35 @@
 const config = require("./");
 const db = config.db;
-const username = db.username;
-const password = db.password;
-const database = db.database;
-const host = db.host;
+
+const shared = {
+  dialect: "postgres",
+  seederStorage: "sequelize",
+};
+
+// Local development: the DB_* variables from .env (see .env.example).
+// If DATABASE_URL is set instead, it wins.
+const development = db.url
+  ? { ...shared, use_env_variable: "DATABASE_URL" }
+  : {
+      ...shared,
+      username: db.username,
+      password: db.password,
+      database: db.database,
+      host: db.host,
+      port: db.port,
+    };
+
+// Production: one DATABASE_URL connection string, over TLS unless DB_SSL=false.
+const production = {
+  ...shared,
+  use_env_variable: "DATABASE_URL",
+  dialectOptions: db.ssl
+    ? { ssl: { require: true, rejectUnauthorized: false } }
+    : {},
+};
 
 module.exports = {
-  development: {
-    username,
-    password,
-    database,
-    host,
-    dialect: "postgres",
-    seederStorage: "sequelize",
-  },
-  test: {
-    dialect: "sqlite",
-    DB_CONN: "sqlite.memory",
-    logging: false,
-    seederStorage: "sequelize",
-  },
-  production: {
-    use_env_variable: "HEROKU_POSTGRESQL_BLACK_URL",
-    dialect: "postgres",
-    seederStorage: "sequelize",
-    dialectOptions: {
-      ssl: {
-        require: true,
-        rejectUnauthorized: false,
-      },
-    },
-  },
+  development,
+  test: development,
+  production,
 };

@@ -4,9 +4,13 @@
   "private": true,
   "scripts": {
     "start": "per-env",
-    "start:development": "dotenv nodemon ./bin/www",
-    "start:production": "./bin/www",
-    "heroku-postbuild": "npm install --prefix frontend && npm run build --prefix frontend"
+    "start:development": "nodemon ./bin/www",
+    "start:production": "node ./bin/www",
+    "build": "npm install --prefix frontend && CI=false npm run build --prefix frontend",
+    "db:migrate": "sequelize-cli db:migrate",
+    "db:seed": "sequelize-cli db:seed:all",
+    "db:setup": "npm run db:migrate && npm run db:seed",
+    "db:reset": "sequelize-cli db:seed:undo:all && sequelize-cli db:migrate:undo:all && npm run db:setup"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -27,7 +31,7 @@
   },
   "devDependencies": {
     "debug": "^4.4.3",
-    "dotenv-cli": "^11.1.0",
+    "dotenv": "^17.2.3",
     "nodemon": "^3.1.15"
   },
   "engines": {
