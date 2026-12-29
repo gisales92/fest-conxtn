@@ -1,6 +1,22 @@
 "use strict";
 
+// These festivals are demo data, and their original dates are from 2022 and 2023.
+// Roll each one forward by whole years until it ends today or later, so the app
+// shows upcoming events whenever the database is seeded. The rolled dates are
+// NOT the festivals' real dates.
+const addYear = (date) => `${Number(date.slice(0, 4)) + 1}${date.slice(4)}`;
+
+function rollForward(event) {
+  const today = new Date().toISOString().slice(0, 10);
+  while (event.endDate < today) {
+    event.startDate = addYear(event.startDate);
+    event.endDate = addYear(event.endDate);
+  }
+  return event;
+}
+
 function r(o) {
+  rollForward(o);
   o.createdAt = new Date();
   o.updatedAt = new Date();
   return o;
@@ -63,7 +79,7 @@ module.exports = {
         mainPicUrl:
           "https://res.cloudinary.com/djsh50cka/image/upload/v1658982419/BREAKAWAY_LINEUP_POSTER_FRI-SAT_OH_LINEUP_4X5_rgsgvi.png",
         description:
-          "If you are ready to breakaway from reality and enjoy a rad weekend filled with great music, then head down to Columbus, Ohio this summer from August 26th - 28th, 2022 for Breakaway Columbus, OH.",
+          "If you are ready to breakaway from reality and enjoy a rad weekend filled with great music, then head down to Columbus, Ohio this summer for Breakaway Columbus, OH.",
         link: "https://www.breakawayfestival.com/venues/ohio",
       }),
       r({
@@ -82,7 +98,7 @@ module.exports = {
         mainPicUrl:
           "https://res.cloudinary.com/djsh50cka/image/upload/v1658982805/mainlineupflyer_myhkou.png",
         description:
-          "The fourth iteration of Deep Tropics' boutique festival returns to Music City on August 26-27, 2022. It is a carefully curated, music, art, & style experience at Bicentennial Capitol Mall State Park in Nashville's beloved Germantown neighborhood from 3PM- 11PM each day.",
+          "The fourth iteration of Deep Tropics' boutique festival returns to Music City each August. It is a carefully curated, music, art, & style experience at Bicentennial Capitol Mall State Park in Nashville's beloved Germantown neighborhood from 3PM- 11PM each day.",
         link: "https://www.deeptropics.org/",
       }),
       r({

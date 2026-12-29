@@ -28,4 +28,13 @@ if (process.env.NODE_ENV === "production") {
   });
 }
 
+// Gives the browser its CSRF cookie. In production the routes above set it when
+// they serve index.html; in development the React dev server serves the page,
+// so the frontend calls this route on load instead.
+router.get("/api/csrf/restore", (req, res) => {
+  const csrfToken = req.csrfToken();
+  res.cookie("XSRF-TOKEN", csrfToken);
+  res.status(200).json({ "XSRF-Token": csrfToken });
+});
+
 module.exports = router;

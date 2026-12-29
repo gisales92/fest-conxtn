@@ -1,0 +1,25 @@
+# Render Blueprint: one free web service. The database lives on Neon's free
+# plan, because a free Render Postgres database expires 30 days after it's
+# created. In the Render dashboard choose New > Blueprint and point it at this
+# repository, then paste your Neon connection string as DATABASE_URL.
+#
+# The free web service sleeps after 15 minutes without traffic. The next visit
+# takes about a minute to wake it.
+
+services:
+  - type: web
+    name: fest-conxtn
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    # migrations and seeds only apply what hasn't been applied yet, so this is safe on every start
+    startCommand: npm run db:setup && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 604800
